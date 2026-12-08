@@ -1,64 +1,24 @@
-// =================================================================
-//
-// File: functions.h
-// Author: Pedro Perez
-// Description: This file contains examples of the use of templates 
-//              in generic functions.
-//
-// Copyright (c) 2026 by Tecnologico de Monterrey.
-// All Rights Reserved. May be reproduced for any non-commercial
-// purpose.
-// =================================================================
+/**
+ * @file functions.h
+ * @author Pedro Perez
+ * @brief Provides examples of C++ function templates for generic programming.
+ *
+ * @details Contains template-based generic function declarations and implementations
+ *          demonstrating parameterized types in C++.
+ *
+ * @copyright Copyright (c) 2026 by Tecnologico de Monterrey.
+ *            All Rights Reserved. May be reproduced for any non-commercial purpose.
+ */
 
 #ifndef FUNCTIONS_H
 #define FUNCTIONS_H
 
 #include <iostream>
 #include <iomanip>
+#include <utility>
 #include <vector>
 #include <sstream>
 #include <stdexcept>
-
-/**
- * @brief Swaps two elements in an array.
- * 
- * @tparam T Type of the elements in the array.
- * @param A Pointer to the array. Must not be null.
- * @param i Index of the first element to swap. Must be within bounds.
- * @param j Index of the second element to swap. Must be within bounds.
- * @throw std::out_of_range If indices are out of bounds.
- */
-template <class T>
-void swap(T *A, int i, int j) {
-    if (!A) {
-        throw std::invalid_argument("Array pointer cannot be null.");
-    }
-    if (i < 0 || j < 0) {
-        throw std::out_of_range("Indices must be non-negative.");
-    }
-    T aux = A[i];
-    A[i] = A[j];
-    A[j] = aux;
-}
-
-/**
- * @brief Swaps two elements in a vector.
- * 
- * @tparam T Type of the elements in the vector.
- * @param v Reference to the vector.
- * @param i Index of the first element to swap. Must be within bounds.
- * @param j Index of the second element to swap. Must be within bounds.
- * @throw std::out_of_range If indices are out of bounds.
- */
-template <class T>
-void swap(std::vector<T> &v, int i, int j) {
-    if (i < 0 || j < 0 || i >= v.size() || j >= v.size()) {
-        throw std::out_of_range("Indices must be within bounds.");
-    }
-    T aux = v[i];
-    v[i] = v[j];
-    v[j] = aux;
-}
 
 /**
  * @brief Finds the first occurrence of a value in an array.
@@ -214,7 +174,7 @@ void reverse(T *arr, int size) {
     int j = size - 1;
 
     while (i < j) {
-        swap(arr, i, j);
+        std::swap(arr[i], arr[j]);
         i++;
         j--;
     }
@@ -232,7 +192,7 @@ void reverse(std::vector<T> &v) {
     int j = v.size() - 1;
 
     while (i < j) {
-        swap(v, i, j);
+        std::swap(v[i], v[j]);
         i++;
         j--;
     }

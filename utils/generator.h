@@ -7,8 +7,12 @@
  * @class Generator
  * @brief Class providing functions for random number generation.
  * 
- * This class contains static methods to generate random numbers within a specified range.
- * It uses the Mersenne Twister engine (std::mt19937) for high-quality pseudo-random number generation.
+ * @details This class contains static methods to generate random numbers 
+ *          within a specified range. It uses the Mersenne Twister engine 
+ *          (std::mt19937) for high-quality pseudo-random number generation.
+ *
+ * @copyright Copyright (c) 2026 by Tecnologico de Monterrey.
+ *            All Rights Reserved. May be reproduced for any non-commercial purpose.
  */
 class Generator {
 public:

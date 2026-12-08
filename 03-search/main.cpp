@@ -1,15 +1,14 @@
-﻿// =================================================================
-//
-// File: main.cpp
-// Author: Pedro Perez
-// Description: This file shows the use of various search algorithms 
-//              (sequential search, iterative binary search, and 
-//              recursive binary search) using example vectors.
-//
-// Copyright (c) 2026 by Tecnologico de Monterrey.
-// All Rights Reserved. May be reproduced for any non-commercial
-// purpose.
-// =================================================================
+﻿/**
+ * @file main.cpp
+ * @author Pedro Perez
+ * @brief Demonstrates the usage of sequential and binary search algorithms on sample vectors.
+ *
+ * @details Contains the main entry point showcasing sequential search, iterative binary
+ *          search, and recursive binary search implementations using predefined example vectors.
+ *
+ * @copyright Copyright (c) 2026 by Tecnologico de Monterrey.
+ *            All Rights Reserved. May be reproduced for any non-commercial purpose.
+ */
 
 #include <iostream>
 #include "search.h" // Include the header file.

@@ -1,18 +1,38 @@
-// =================================================================
-//
-// File: main.cpp
-// Author: Pedro Perez
-// Description: This file shows the use of the implemented Vector 
-//              class.
-//
-// Copyright (c) 2026 by Tecnologico de Monterrey.
-// All Rights Reserved. May be reproduced for any non-commercial
-// purpose.
-// =================================================================
+
+/**
+ * @file main.cpp
+ * @brief Demonstrates the functionality of the templated Vector class.
+ *
+ * This program provides examples of how to create, copy, modify, and
+ * resize Vector objects. It also demonstrates element access, assignment,
+ * size retrieval, and the use of the Vector class with different data types.
+ *
+ * @author Pedro Perez
+ * @copyright Copyright (c) 2026 by Tecnologico de Monterrey.
+ * All Rights Reserved. May be reproduced for any non-commercial purpose.
+ */
 
 #include <iostream>
 #include "vector.h" // Include the header file.
 
+/**
+ * @brief Entry point of the application.
+ *
+ * Demonstrates the main features of the Vector class using integer
+ * and string elements. The examples cover object construction,
+ * copy construction, element modification, assignment, resizing,
+ * and size retrieval.
+ *
+ * Any exception derived from std::exception that occurs during
+ * execution is caught and its error message is displayed.
+ *
+ * @param argc Number of command-line arguments.
+ * @param argv Array of command-line argument strings.
+ *
+ * @return 0 if the program completes execution.
+ *
+ * @note Command-line arguments are not used by this program.
+ */
 int main(int argc, char* argv[]) {
     try {
         // **Example 1: Default constructor**

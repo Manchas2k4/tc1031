@@ -1,29 +1,38 @@
-// =================================================================
-//
-// File: search.h
-// Author: Pedro Perez
-// Description: This file contains the implementations of the
-//				sequential and binary search algorithms.
-//
-// Copyright (c) 2020 by Tecnologico de Monterrey.
-// All Rights Reserved. May be reproduced for any non-commercial
-// purpose.
-// =================================================================
+/**
+ * @file search.h
+ * @author Pedro Perez
+ * @brief Provides generic implementations of sequential and binary search algorithms.
+ *
+ * @details Contains template-based search functions (linear/sequential search, iterative
+ *          binary search, and recursive binary search) for locating elements in linear
+ *          containers.
+ *
+ * @copyright Copyright (c) 2026 by Tecnologico de Monterrey.
+ *            All Rights Reserved. May be reproduced for any non-commercial purpose.
+ */
+
 #ifndef SEARCH_H
 #define SEARCH_H
 
-#include "header.h"
 #include <vector>
-#include <stdexcept> // Para manejo de excepciones
+#include <stdexcept> 
+#include "../utils/support.h"
 
 /**
- * @brief Performs a sequential search on a vector.
- * 
- * @tparam T The type of elements in the vector.
- * @param v The vector to search in.
- * @param key The key to search for.
- * @return The index of the key in the vector, or -1 if the key is not found.
- * @throw std::invalid_argument If the vector is empty.
+ * @brief Performs a linear (sequential) search for a target value in a vector.
+ *
+ * Iterates through the elements of `v` from index `0` to `v.size() - 1` and returns the
+ * zero-based index of the first element equal to `key`.
+ *
+ * @tparam T The element type stored in the vector. Must support equality comparison (`operator==`).
+ * @param v Constant reference to the vector to search.
+ * @param key The target value to locate.
+ * @return int The zero-based index of the first matching element, or `-1` if `key` is not found.
+ *
+ * @throws std::invalid_argument If the input vector `v` is empty.
+ *
+ * @note Time complexity is O(n) in the worst and average cases, and O(1) in the best case.
+ * @note Auxiliary space complexity is O(1).
  */
 template <class T>
 int sequentialSearch(const std::vector<T> &v, T key) {
@@ -40,13 +49,21 @@ int sequentialSearch(const std::vector<T> &v, T key) {
 }
 
 /**
- * @brief Performs an iterative binary search on a sorted vector.
- * 
- * @tparam T The type of elements in the vector.
- * @param v The sorted vector to search in.
- * @param key The key to search for.
- * @return The index of the key in the vector, or -1 if the key is not found.
- * @throw std::invalid_argument If the vector is empty.
+ * @brief Performs an iterative binary search for a target value in a sorted vector.
+ *
+ * Repeatedly divides the search interval `[low, high]` in half until `key` is found
+ * or the interval becomes empty. Uses overflow-safe midpoint calculation.
+ *
+ * @tparam T The element type stored in the vector. Must support equality (`operator==`) and
+ *           strict weak ordering (`operator<`).
+ * @param v Constant reference to the sorted vector to search.
+ * @param key The target value to locate.
+ * @return int The zero-based index of a matching element, or `-1` if `key` is not found.
+ *
+ * @pre The elements in `v` must be sorted in non-decreasing (ascending) order.
+ * @throws std::invalid_argument If the input vector `v` is empty.
+ *
+ * @note Time complexity is O(log n) and auxiliary space complexity is O(1).
  */
 template <class T>
 int iterativeBinarySearch(const std::vector<T> &v, T key) {
@@ -71,15 +88,27 @@ int iterativeBinarySearch(const std::vector<T> &v, T key) {
 }
 
 /**
- * @brief Performs a recursive binary search on a sorted vector.
- * 
- * @tparam T The type of elements in the vector.
- * @param v The sorted vector to search in.
- * @param low The lower index of the range to search in.
- * @param high The upper index of the range to search in.
- * @param key The key to search for.
- * @return The index of the key in the vector, or -1 if the key is not found.
- * @throw std::invalid_argument If the vector is empty.
+ * @brief Performs a recursive binary search for a target value within a specified index range of a sorted vector.
+ *
+ * Evaluates the midpoint of `[low, high]` using overflow-safe arithmetic and recursively searches
+ * either the lower half `[low, mid - 1]` or the upper half `[mid + 1, high]`.
+ *
+ * @tparam T The element type stored in the vector. Must support equality (`operator==`) and
+ *           strict weak ordering (`operator<`).
+ * @param v Constant reference to the sorted vector to search.
+ * @param low The inclusive lower-bound index of the current search subarray.
+ * @param high The inclusive upper-bound index of the current search subarray.
+ * @param key The target value to locate.
+ * @return int The zero-based index of a matching element within `[low, high]`, or `-1` if not found.
+ *
+ * @pre The elements in `v` within `[low, high]` must be sorted in non-decreasing (ascending) order.
+ * @pre If `low <= high`, both `low` and `high` must satisfy `0 <= low <= high < static_cast<int>(v.size())`.
+ * @throws std::invalid_argument If the input vector `v` is empty.
+ *
+ * @warning Passing `low < 0` or `high >= static_cast<int>(v.size())` when `low <= high` will result
+ *          in out-of-bounds vector access (`v[mid]`).
+ *
+ * @note Time complexity is O(log n) and auxiliary call-stack space complexity is O(log n).
  */
 template <class T>
 int recursiveBinarySearch(const std::vector<T> &v, int low, int high, T key) {
